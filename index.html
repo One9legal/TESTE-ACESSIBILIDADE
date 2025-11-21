@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Teste - Acessibilidade</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 10px;
+        }
+        
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .problemas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .problema-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #e74c3c;
+        }
+        
+        .problema-card.bom {
+            border-left-color: #27ae60;
+        }
+        
+        .imagens-teste {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .imagem-item {
+            text-align: center;
+            padding: 15px;
+            background: #ecf0f1;
+            border-radius: 8px;
+        }
+        
+        .imagem-item img {
+            max-width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        
+        .contraste-ruim {
+            background: #cccccc !important;
+            color: #eeeeee !important;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        
+        .form-teste {
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .form-teste input {
+            padding: 10px;
+            margin: 5px;
+            border: none;
+            border-radius: 5px;
+        }
+        
+        .btn-teste {
+            background: #e74c3c;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1em;
+            margin: 10px;
+        }
+        
+        .btn-teste.bom {
+            background: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏗️ Site de Teste - Acessibilidade</h1>
+            <p>Ambiente controlado para testar a extensão de IA</p>
+        </header>
+
+        <section class="problemas">
+            <!-- Problema 1: Imagens sem ALT -->
+            <div class="problema-card">
+                <h2>❌ Imagens Sem Descrição</h2>
+                <p>Estas imagens não possuem atributo ALT:</p>
+                <div class="imagens-teste">
+                    <div class="imagem-item">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=200&h=150&fit=crop" 
+                             alt="">
+                        <p>Gato - SEM ALT</p>
+                    </div>
+                    <div class="imagem-item">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&h=150&fit=crop">
+                        <p>Pessoa - SEM ALT</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Problema 2: Imagens COM ALT -->
+            <div class="problema-card bom">
+                <h2>✅ Imagens Com Descrição</h2>
+                <p>Estas imagens possuem ALT correto:</p>
+                <div class="imagens-teste">
+                    <div class="imagem-item">
+                        <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=200&h=150&fit=crop" 
+                             alt="Floresta densa com árvores altas e luz do sol filtrando entre as folhas">
+                        <p>Floresta - COM ALT</p>
+                    </div>
+                    <div class="imagem-item">
+                        <img src="https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=200&h=150&fit=crop"
+                             alt="Paisagem montanhosa com lago cristalino refletindo as montanhas ao fundo">
+                        <p>Montanhas - COM ALT</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Problema 3: Contraste Ruim -->
+            <div class="problema-card">
+                <h2>🎨 Contraste de Cores Ruim</h2>
+                <div class="contraste-ruim">
+                    Este texto tem contraste ruim! Fundo cinza claro com texto cinza mais claro.
+                </div>
+                <p>Quase impossível de ler para pessoas com baixa visão.</p>
+            </div>
+
+            <!-- Problema 4: Formulários -->
+            <div class="problema-card">
+                <h2>📝 Formulário Sem Labels</h2>
+                <div class="form-teste">
+                    <input type="text" placeholder="Nome (sem label)">
+                    <input type="email" placeholder="Email (sem label)">
+                    <input type="password" placeholder="Senha (sem label)">
+                    <button class="btn-teste">Enviar</button>
+                </div>
+                <p>Campos sem labels associados - problema para leitores de tela.</p>
+            </div>
+
+            <!-- Problema 5: Botões -->
+            <div class="problema-card">
+                <h2>🔘 Botões Genéricos</h2>
+                <button class="btn-teste">Clique aqui</button>
+                <button class="btn-teste">Saiba mais</button>
+                <p>Botões com textos genéricos que não explicam a ação.</p>
+            </div>
+
+            <!-- Exemplo Bom -->
+            <div class="problema-card bom">
+                <h2>⭐ Exemplo de Boas Práticas</h2>
+                <button class="btn-teste bom">Adicionar ao Carrinho</button>
+                <button class="btn-teste bom">Fazer Download do PDF</button>
+                <p>Botões com textos descritivos e ações claras.</p>
+            </div>
+        </section>
+
+        <section style="text-align: center; margin-top: 40px;">
+            <h2>🧪 Área de Teste da Extensão</h2>
+            <p>Use os botões abaixo para testar sua extensão neste ambiente controlado:</p>
+            
+            <div style="margin: 20px;">
+                <strong>📖 Ler Textos:</strong> Deve identificar os títulos e descrições<br>
+                <strong>🖼️ Descrever Imagens:</strong> Deve descrever as 2 imagens sem ALT<br>
+                <strong>⚡ Analisar Acessibilidade:</strong> Deve detectar todos os problemas acima
+            </div>
+        </section>
+    </div>
+
+    <script>
+        console.log("🚀 Site de teste carregado! Pronto para testes de acessibilidade.");
+    </script>
+</body>
+</html>
